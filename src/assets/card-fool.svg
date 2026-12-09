@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="The Fool card art">
+  <!-- PLACEHOLDER CARD ART. Replace this file with your own 400 x 480 image (keep the
+       file name), or point the img tag in index.html at a new file. -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset="1" stop-color="#120826"/></linearGradient></defs>
+  <rect width="400" height="480" fill="url(#bg)"/>
+  <circle cx="285" cy="130" r="48" fill="#c58cff"/>
+  <line x1="347.0" y1="130.0" x2="365.0" y2="130.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="338.7" y1="161.0" x2="354.3" y2="170.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="316.0" y1="183.7" x2="325.0" y2="199.3" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="285.0" y1="192.0" x2="285.0" y2="210.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="254.0" y1="183.7" x2="245.0" y2="199.3" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="231.3" y1="161.0" x2="215.7" y2="170.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="223.0" y1="130.0" x2="205.0" y2="130.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="231.3" y1="99.0" x2="215.7" y2="90.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="254.0" y1="76.3" x2="245.0" y2="60.7" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="285.0" y1="68.0" x2="285.0" y2="50.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="316.0" y1="76.3" x2="325.0" y2="60.7" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><line x1="338.7" y1="99.0" x2="354.3" y2="90.0" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="0,340 90,250 170,320 230,270 340,350 400,300 400,480 0,480" fill="#24124a"/>
+  <polygon points="0,372 252,372 236,480 0,480" fill="#301a5c"/>
+  <line x1="0" y1="372" x2="252" y2="372" stroke="#c58cff" stroke-width="4"/>
+  <polygon points="200,372 230,372 222,326 208,326" fill="#ff7ac8"/>
+  <circle cx="215" cy="310" r="14" fill="#f4ecff"/>
+  <line x1="224" y1="330" x2="252" y2="298" stroke="#f4ecff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="256" cy="293" r="9" fill="#c58cff"/>
+</svg>

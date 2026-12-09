@@ -1,0 +1,310 @@
+// =============================================================================
+// THE SPREAD (Sass): the tarot table, card positions, flip and shuffle.
+// Sass earns its place here: four cards share one set of rules and differ only
+// by numbers, so a map + @each writes them once. Colors still come from the
+// CSS variables in global.css, so Sass never holds a second copy of the palette.
+// =============================================================================
+@use "sass:list";
+@use "sass:map";
+
+$phone: 640px;
+
+@mixin phone {
+  @media (max-width: $phone) {
+    @content;
+  }
+}
+
+// i = deal order, s = how wildly the card swings in the shuffle,
+// x / y / r = desktop offset (in card widths) and tilt, px / py / pr = phone 2x2 grid.
+$cards: (
+  profile: (i: 0, s: -70, x: -1.65, y: 0.14, r: -9deg, px: -0.58, py: 0, pr: -3deg),
+  skills: (i: 1, s: 56, x: -0.55, y: 0, r: -3deg, px: 0.58, py: 0, pr: 3deg),
+  projects: (i: 2, s: -48, x: 0.55, y: 0, r: 3deg, px: -0.58, py: 1.85, pr: -2deg),
+  contact: (i: 3, s: 78, x: 1.65, y: 0.14, r: 9deg, px: 0.58, py: 1.85, pr: 2deg),
+);
+
+$ghost-swing: -62, 48, -36, 70, -80, 30;
+
+:root {
+  @include phone {
+    --card-w: 36vw;
+  }
+}
+
+.deck-intro {
+  text-align: center;
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    margin: 6px 0 12px;
+
+    em {
+      color: var(--accent);
+      font-style: normal;
+    }
+  }
+}
+
+// The table is the stage the cards are dealt onto.
+.table {
+  position: relative;
+  height: calc(var(--card-w) * var(--card-ratio) + 70px);
+  margin: 40px 0 10px;
+
+  @include phone {
+    height: calc(var(--card-w) * 3.7 + 60px);
+  }
+}
+
+// --- Positions: where each card lands after the shuffle ----------------------
+@each $name, $c in $cards {
+  .tarot--#{$name} {
+    --i: #{map.get($c, i)};
+    --s: #{map.get($c, s)};
+    --x: calc(var(--card-w) * #{map.get($c, x)});
+    --y: calc(var(--card-w) * #{map.get($c, y)});
+    --r: #{map.get($c, r)};
+
+    @include phone {
+      --x: calc(var(--card-w) * #{map.get($c, px)});
+      --y: calc(var(--card-w) * #{map.get($c, py)});
+      --r: #{map.get($c, pr)};
+    }
+  }
+}
+
+// --- Shared card box ----------------------------------------------------------
+.tarot,
+.ghost {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  width: var(--card-w);
+  height: calc(var(--card-w) * var(--card-ratio));
+  margin-left: calc(var(--card-w) / -2);
+}
+
+// The four real, clickable cards. Base transform = final spread position,
+// so the page still looks right if animations are switched off.
+.tarot {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  animation: deal 3.6s ease-in-out calc(0.5s + var(--i) * 0.15s) both;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 8px;
+    border-radius: 16px;
+  }
+}
+
+// Extra cards that make the pile look like a full deck, then drift away.
+.ghost {
+  pointer-events: none;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  background: #1d1536 url("../assets/card-back.svg") center / cover no-repeat;
+  animation: ghost-shuffle 3.6s ease-in-out calc(var(--i) * 0.09s) both;
+}
+
+@for $n from 1 through list.length($ghost-swing) {
+  .ghost:nth-of-type(#{$n}) {
+    --s: #{list.nth($ghost-swing, $n)};
+    --i: #{$n - 1};
+  }
+}
+
+// --- Card faces and flip -------------------------------------------------------
+.tarot-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.tarot:hover .tarot-inner {
+  transform: translateY(-12px);
+}
+
+// Picked card: flip it face-up and lift it. (After :hover, so it wins the tie.)
+.tarot.is-picked .tarot-inner {
+  transform: translateY(-18px) rotateY(180deg);
+}
+
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 14px 30px rgb(var(--shadow-rgb) / 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-back {
+  background: #1d1536 url("../assets/card-back.svg") center / cover no-repeat;
+}
+
+// The card front stays light in both themes, like a printed card.
+.tarot-front {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  text-align: center;
+  color: #120826;
+  background: linear-gradient(170deg, #f7efff, #ddc9f7);
+  transform: rotateY(180deg);
+}
+
+.tarot-number {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: #5b3a8a;
+}
+
+.tarot-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 4px 0;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgb(18 8 38 / 0.4);
+}
+
+.tarot-name {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1.5vw, 1.05rem);
+  line-height: 1.2;
+}
+
+.tarot-sub {
+  display: block;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a2f7a;
+}
+
+// --- Panel: the picked card's text ----------------------------------------------
+.panels {
+  max-width: 760px;
+  min-height: 200px;
+  margin: 36px auto 0;
+}
+
+.panel {
+  padding: 30px 32px;
+  background: var(--ink-2);
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgb(var(--shadow-rgb) / 0.4);
+  animation: rise 0.6s ease-out both;
+
+  h2 {
+    font-size: 1.7rem;
+    margin: 6px 0 10px;
+  }
+
+  @include phone {
+    padding: 24px 20px;
+  }
+}
+
+.reshuffle {
+  margin-top: 26px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+// --- Shuffle animations ----------------------------------------------------------
+// Real cards: riffle left and right around the stack, square up, then spread out.
+// Cards ignore clicks until the last frame so nobody flips a card mid-shuffle.
+@keyframes deal {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    pointer-events: none;
+  }
+  12% {
+    transform: translate(calc(var(--s) * 1px), -14px) rotate(calc(var(--s) * 0.1deg));
+  }
+  26% {
+    transform: translate(calc(var(--s) * -1px), 8px) rotate(calc(var(--s) * -0.08deg));
+  }
+  40% {
+    transform: translate(calc(var(--s) * 0.7px), -6px) rotate(calc(var(--s) * 0.06deg));
+  }
+  54% {
+    transform: translate(calc(var(--s) * -0.5px), 4px) rotate(calc(var(--s) * -0.04deg));
+  }
+  64% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  99% {
+    pointer-events: none;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    pointer-events: auto;
+  }
+}
+
+// Decoy cards: same riffle, then sink away so only the four real cards remain.
+@keyframes ghost-shuffle {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  12% {
+    transform: translate(calc(var(--s) * 1px), -14px) rotate(calc(var(--s) * 0.1deg));
+  }
+  26% {
+    transform: translate(calc(var(--s) * -1px), 8px) rotate(calc(var(--s) * -0.08deg));
+  }
+  40% {
+    transform: translate(calc(var(--s) * 0.7px), -6px) rotate(calc(var(--s) * 0.06deg));
+  }
+  54% {
+    transform: translate(calc(var(--s) * -0.5px), 4px) rotate(calc(var(--s) * -0.04deg));
+    opacity: 1;
+  }
+  64% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 60px) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+// People who ask their device for less motion get the spread with no shuffle.
+@media (prefers-reduced-motion: reduce) {
+  .tarot {
+    animation: none !important;
+  }
+
+  .ghost {
+    display: none;
+  }
+
+  .tarot-inner {
+    transition: none;
+  }
+}

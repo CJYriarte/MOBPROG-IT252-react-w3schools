@@ -1,0 +1,116 @@
+/* CSS Modules: these class names are scoped to Header.jsx only. */
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 6vw;
+  background: rgb(var(--ink-rgb) / 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.25);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent-2);
+}
+
+.nav {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.link {
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--paper);
+  text-decoration: none;
+  display: inline-block;
+  padding: 10px 0;
+  background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 6px) / 0 2px no-repeat;
+  transition:
+    background-size 0.3s,
+    color 0.3s;
+}
+
+.link:hover,
+.active {
+  background-size: 100% 2px;
+  color: var(--accent);
+}
+
+.themeBtn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--accent);
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.themeBtn:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .nav {
+    gap: 14px;
+  }
+}
+
+/* Phones: a pinned 3-row header would eat a quarter of the screen, so it scrolls away,
+   and the links get padding so a thumb can actually hit them. */
+@media (max-width: 640px) {
+  .siteHeader {
+    position: static;
+    padding: 12px 5vw 8px;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+  }
+
+  .nav {
+    gap: 2px 4px;
+    margin-left: -8px;
+  }
+
+  .link {
+    display: inline-block;
+    padding: 12px 8px;
+    background-position: 8px calc(100% - 6px);
+    background-size: 0 2px;
+  }
+
+  .link:hover,
+  .active {
+    background-size: calc(100% - 16px) 2px;
+  }
+
+  .themeBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
