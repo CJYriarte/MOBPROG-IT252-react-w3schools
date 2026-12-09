@@ -1,0 +1,49 @@
+.player {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgb(var(--ink-rgb) / 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgb(var(--shadow-rgb) / 0.5);
+}
+
+.title {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.title small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--mist);
+}
+
+.audio {
+  width: 240px;
+  height: 36px;
+  color-scheme: var(--color-scheme);
+}
+
+@media (max-width: 640px) {
+  .player {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border-radius: 18px;
+  }
+
+  .audio {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}

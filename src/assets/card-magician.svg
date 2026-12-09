@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="The Magician card art">
+  <!-- PLACEHOLDER CARD ART. Replace this file with your own 400 x 480 image (keep the
+       file name), or point the img tag in index.html at a new file. -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a55"/><stop offset="1" stop-color="#120826"/></linearGradient></defs>
+  <rect width="400" height="480" fill="url(#bg)"/>
+  <path transform="translate(0,-40)" d="M200 120 C230 70 290 70 290 120 C290 170 230 170 200 120 C170 70 110 70 110 120 C110 170 170 170 200 120Z" fill="none" stroke="#c58cff" stroke-width="6"/>
+  <circle cx="200" cy="190" r="22" fill="#f4ecff"/>
+  <polygon points="165,332 235,332 222,216 178,216" fill="#ff7ac8"/>
+  <line x1="214" y1="232" x2="256" y2="156" stroke="#f4ecff" stroke-width="9" stroke-linecap="round"/>
+  <line x1="256" y1="156" x2="272" y2="126" stroke="#c58cff" stroke-width="7" stroke-linecap="round"/>
+  <line x1="104" y1="354" x2="104" y2="430" stroke="#3f2a75" stroke-width="9"/>
+  <line x1="296" y1="354" x2="296" y2="430" stroke="#3f2a75" stroke-width="9"/>
+  <rect x="80" y="340" width="240" height="14" rx="3" fill="#3f2a75" stroke="#c58cff" stroke-width="2"/>
+  <line x1="108" y1="338" x2="108" y2="304" stroke="#c58cff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 306 H152 Q152 330 140 332 Q128 330 128 306Z" fill="#c58cff"/>
+  <rect x="137" y="332" width="6" height="7" fill="#c58cff"/>
+  <line x1="262" y1="338" x2="262" y2="300" stroke="#c58cff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="252" y1="316" x2="272" y2="316" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="296" cy="322" r="16" fill="none" stroke="#c58cff" stroke-width="3"/>
+  <polygon points="296.0,310.0 298.9,318.0 307.4,318.3 300.8,323.5 303.1,331.7 296.0,327.0 288.9,331.7 291.2,323.5 284.6,318.3 293.1,318.0" fill="#c58cff"/>
+</svg>

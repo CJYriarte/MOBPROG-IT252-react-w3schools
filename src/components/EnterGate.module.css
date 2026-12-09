@@ -1,0 +1,78 @@
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 30%, var(--glow) 0%, var(--ink) 60%);
+  transition:
+    opacity 0.7s,
+    visibility 0s 0.7s;
+}
+
+.isOpen {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.card {
+  width: clamp(130px, 22vw, 190px);
+  aspect-ratio: 10 / 17;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: #1d1536 url("../assets/card-back.svg") center / cover no-repeat;
+  box-shadow:
+    0 0 60px rgb(var(--accent-rgb) / 0.35),
+    0 14px 30px rgb(var(--shadow-rgb) / 0.5);
+  animation: float 4s ease-in-out infinite;
+  transition: box-shadow 0.3s;
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow:
+    0 0 100px rgb(var(--accent-rgb) / 0.65),
+    0 14px 30px rgb(var(--shadow-rgb) / 0.5);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+}
+
+.title {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+
+.hint {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  color: var(--mist);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

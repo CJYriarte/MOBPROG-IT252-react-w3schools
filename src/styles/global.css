@@ -1,0 +1,697 @@
+/* ==========================================================================
+   GLOBAL STYLES (plain CSS)
+   One set of color tokens drives everything: this file, the Sass spread,
+   the CSS Modules and the inline style objects all read from :root.
+   ========================================================================== */
+
+/* 1. THEME TOKENS ---------------------------------------------------------- */
+:root {
+  --ink: #120826; /* page background */
+  --ink-2: #1d1038; /* card and panel background */
+  --paper: #f4ecff; /* main text */
+  --accent: #c58cff; /* main accent */
+  --accent-2: #ff7ac8; /* second accent */
+  --mist: #a99bd0; /* muted text */
+  --glow: #3a1c6e; /* the glow at the top of the page */
+  --lift: #2e1a5c; /* contact card gradient start */
+
+  /* The same colors as bare "r g b" so we can write rgb(var(--accent-rgb) / 0.25). */
+  --ink-rgb: 18 8 38;
+  --accent-rgb: 197 140 255;
+  --mist-rgb: 169 155 208;
+  --shadow-rgb: 0 0 0;
+
+  --color-scheme: dark;
+  --radius: 18px;
+
+  /* Tarot card size. Change --card-w and the cards, table and spread all rescale. */
+  --card-w: clamp(120px, 19vw, 190px);
+  --card-ratio: 1.7; /* height = width x ratio */
+}
+
+/* The light "dawn" theme: same structure, only the tokens change. */
+:root[data-theme="dawn"] {
+  --ink: #f6efff;
+  --ink-2: #ffffff;
+  --paper: #1d1038;
+  --accent: #7a35c9;
+  --accent-2: #c2307f;
+  --mist: #5e4f87;
+  --glow: #e3d0ff;
+  --lift: #ece0ff;
+
+  --ink-rgb: 246 239 255;
+  --accent-rgb: 122 53 201;
+  --mist-rgb: 94 79 135;
+  --shadow-rgb: 60 30 100;
+
+  --color-scheme: light;
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: var(--color-scheme);
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at 20% 0%, var(--glow) 0%, var(--ink) 55%) fixed;
+  color: var(--paper);
+  line-height: 1.7;
+  min-height: 100vh;
+  padding-bottom: 84px; /* keeps each page's footer clear of the floating music player */
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 84px);
+}
+
+.site {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 3. LAYOUT AND HEADINGS --------------------------------------------------- */
+main {
+  flex: 1;
+  width: min(1050px, 88vw);
+  margin: 0 auto;
+  padding: 56px 0;
+  animation: rise 0.7s ease-out both;
+}
+
+section {
+  margin-top: 64px;
+}
+
+section > h2,
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 22px;
+}
+
+section > h2::after,
+.page-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 3px;
+}
+
+.lead {
+  color: var(--mist);
+  max-width: 62ch;
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.hint {
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--mist);
+}
+
+.plain-list {
+  list-style: none;
+  max-width: 62ch;
+}
+
+.plain-list li {
+  padding: 10px 0;
+  border-top: 1px dashed rgb(var(--mist-rgb) / 0.3);
+  color: var(--mist);
+}
+
+.dev-warning {
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--accent-2);
+}
+
+/* 4. BUTTONS, CARDS, TAGS -------------------------------------------------- */
+.btn {
+  display: inline-block;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  padding: 11px 22px;
+  margin: 6px 10px 0 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+
+.btn:hover,
+.btn.solid {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btn.solid:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.linklike {
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* Info cards (profile facts, projects). Not the tarot cards, those are .tarot. */
+.card {
+  background: var(--ink-2);
+  border: 1px solid rgb(var(--mist-rgb) / 0.18);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.card h3 {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.card p.muted {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--mist-rgb) / 0.25);
+}
+
+/* Featured project: image beside the text on wide screens, stacked on phones. */
+.card--featured {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.card--featured .thumb {
+  margin-bottom: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  margin: 10px 6px 0 0;
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb) / 0.12);
+  color: var(--accent);
+}
+
+/* Filter chips on the Projects page */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 28px;
+}
+
+.chip {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.45);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.projects-grid {
+  transition: opacity 0.2s;
+}
+
+/* 5. PAGE HEADER (CARD BADGE) AND PROFILE HERO ---------------------------- */
+.card-badge {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.card-badge img {
+  width: 92px;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 24px rgb(var(--shadow-rgb) / 0.45);
+}
+
+.card-badge .page-title {
+  margin-bottom: 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.avatar {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px rgb(var(--accent-rgb) / 0.15),
+    0 0 60px rgb(var(--accent-rgb) / 0.25);
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin: 6px 0 10px;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  color: var(--mist);
+  margin-bottom: 14px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--accent-2);
+  background: transparent;
+  border: 1px dashed var(--accent-2);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.status-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pull-quote {
+  margin-top: 26px;
+  padding: 18px 24px;
+  border-left: 4px solid var(--accent);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border-radius: 0 14px 14px 0;
+  font-style: italic;
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+/* 6. SKILLS ---------------------------------------------------------------- */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0 48px;
+}
+
+.skill-group {
+  margin-top: 44px;
+}
+
+.skill-group h2 {
+  color: var(--accent);
+}
+
+.skill {
+  margin: 18px 0;
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.skill-top .pct {
+  color: var(--mist);
+  white-space: nowrap;
+}
+
+.bar {
+  height: 10px;
+  background: rgb(var(--mist-rgb) / 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  animation: grow 1.3s ease-out forwards;
+}
+
+/* 7. CONTACT CARD AND FORM ------------------------------------------------- */
+.contact-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 34px 30px;
+  text-align: center;
+  background: linear-gradient(160deg, var(--lift), var(--ink-2));
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgb(var(--shadow-rgb) / 0.45);
+  transition: transform 0.3s;
+}
+
+.contact-card:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.contact-card .avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 14px;
+  animation: none;
+}
+
+.contact-card h2 {
+  font-size: 1.6rem;
+}
+
+.contact-card .role {
+  color: var(--accent-2);
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.contact-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px dashed rgb(var(--mist-rgb) / 0.3);
+  overflow-wrap: anywhere;
+}
+
+.contact-list .label {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+.contact-note {
+  margin-top: 20px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+label,
+legend {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: var(--ink-2);
+  color: var(--paper);
+  border: 1px solid rgb(var(--mist-rgb) / 0.3);
+  border-radius: 12px;
+  font: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2);
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 8px;
+}
+
+label.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  color: var(--paper);
+  text-transform: none;
+  cursor: pointer;
+}
+
+.choice input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.form-note {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--accent-2);
+}
+
+/* 8. FOOTER ---------------------------------------------------------------- */
+.site-footer {
+  padding: 26px 6vw;
+  text-align: center;
+  color: var(--mist);
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  border-top: 1px solid rgb(var(--mist-rgb) / 0.15);
+}
+
+.site-footer a {
+  display: inline-block;
+  padding: 10px 6px;
+}
+
+.contact-list a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+/* 9. SHARED ANIMATIONS ----------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes grow {
+  to {
+    width: var(--w);
+  }
+}
+
+/* 10. MOBILE AND REDUCED MOTION -------------------------------------------- */
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .avatar {
+    margin: 0 auto;
+    width: 180px;
+    height: 180px;
+  }
+
+  .card--featured {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card--featured .thumb {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-badge img {
+    width: 72px;
+  }
+}
+
+/* People who ask their device for less motion get everything with no animation. */
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  main,
+  .panel,
+  .fill {
+    animation: none !important;
+  }
+
+  .fill {
+    width: var(--w);
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

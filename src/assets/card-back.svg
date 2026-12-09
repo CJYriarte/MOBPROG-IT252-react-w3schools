@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 510" role="img" aria-label="Tarot card back">
+  <!-- PLACEHOLDER CARD BACK. Replace with your own 300 x 510 image (keep the file name). -->
+  <defs>
+    <pattern id="d" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M15 3 L27 15 L15 27 L3 15Z" fill="none" stroke="#c58cff" stroke-opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="510" fill="#1d1536"/>
+  <rect x="30" y="30" width="240" height="450" fill="url(#d)"/>
+  <rect x="14" y="14" width="272" height="482" rx="12" fill="none" stroke="#c58cff" stroke-width="3"/>
+  <rect x="26" y="26" width="248" height="458" rx="8" fill="none" stroke="#c58cff" stroke-width="1" opacity="0.6"/>
+  <circle cx="150" cy="255" r="96" fill="none" stroke="#c58cff" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <circle cx="150" cy="255" r="78" fill="#1d1536" stroke="#c58cff" stroke-width="3"/>
+  <polygon points="150.0,193.0 159.2,232.8 193.8,211.2 172.2,245.8 212.0,255.0 172.2,264.2 193.8,298.8 159.2,277.2 150.0,317.0 140.8,277.2 106.2,298.8 127.8,264.2 88.0,255.0 127.8,245.8 106.2,211.2 140.8,232.8" fill="#c58cff"/>
+  <circle cx="150" cy="255" r="13" fill="#ff7ac8"/>
+  <polygon points="52.0,43.0 54.4,48.8 60.6,49.2 55.8,53.2 57.3,59.3 52.0,56.0 46.7,59.3 48.2,53.2 43.4,49.2 49.6,48.8" fill="#c58cff"/><polygon points="248.0,43.0 250.4,48.8 256.6,49.2 251.8,53.2 253.3,59.3 248.0,56.0 242.7,59.3 244.2,53.2 239.4,49.2 245.6,48.8" fill="#c58cff"/><polygon points="52.0,449.0 54.4,454.8 60.6,455.2 55.8,459.2 57.3,465.3 52.0,462.0 46.7,465.3 48.2,459.2 43.4,455.2 49.6,454.8" fill="#c58cff"/><polygon points="248.0,449.0 250.4,454.8 256.6,455.2 251.8,459.2 253.3,465.3 248.0,462.0 242.7,465.3 244.2,459.2 239.4,455.2 245.6,454.8" fill="#c58cff"/>
+</svg>
